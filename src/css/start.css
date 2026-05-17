@@ -1,0 +1,127 @@
+/* Aesthetic Butterfly Edition */
+
+/* Hintergrund */
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(160deg, #1a0f14 0%, #2a1a2d 40%, #ff7ad1 100%);
+  background-size: 200% 200%;
+  animation: bgMove 8s ease infinite;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container */
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+}
+
+/* Butterfly Logo */
+.aesthetic-logo {
+  font-size: 60px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(255,122,209,0.6));
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Titel */
+.aesthetic-title {
+  font-size: 36px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff9adf, #ff7ad1);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 6px;
+}
+
+/* Subtitle */
+.aesthetic-subtitle {
+  opacity: 0.8;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+/* Input */
+.aesthetic-input {
+  width: 92%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px rgba(255,122,209,0.25);
+  transition: 0.25s ease;
+}
+
+.aesthetic-input:focus {
+  outline: none;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 0 24px rgba(255,122,209,0.45);
+}
+
+/* Button */
+.aesthetic-btn {
+  margin-top: 16px;
+  width: 100%;
+  background: linear-gradient(90deg, #ff7ad1, #ff4fb2);
+  box-shadow: 0 0 20px rgba(255,122,209,0.6);
+  font-size: 18px;
+  border-radius: 14px;
+  padding: 14px 28px;
+  transition: 0.25s ease;
+  color: white;
+  border: none;
+}
+
+.aesthetic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(255,122,209,0.8);
+}
+
+.aesthetic-btn:active {
+  transform: scale(0.96);
+}
+
+.install-banner {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.install-banner p {
+  margin: 0 0 12px;
+  color: #f7e1ff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.install-action {
+  max-width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}

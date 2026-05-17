@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PantixS</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#6d28d9" />
+
+  <!-- CSS Module Imports -->
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/layout.css" />
+  <link rel="stylesheet" href="/src/css/header.css" />
+  <link rel="stylesheet" href="/src/css/chat.css" />
+  <link rel="stylesheet" href="/src/css/reactions.css" />
+  <link rel="stylesheet" href="/src/css/settings.css" />
+  <link rel="stylesheet" href="/src/css/themes.css" />
+</head>
+
+<body class="page-fade-in">
+
+
+  <!-- Header -->
+  <header id="chat-header" class="chat-header">
+    <div class="header-left">
+      <div class="header-emoji">🦋</div>
+      <div class="header-titles">
+        <div class="header-title">PantixS</div>
+        <div id="statusText" class="header-subtitle">
+          <span class="online-dot"></span> Online
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="header-icon">⭐</span>
+      <span class="header-icon">🔍</span>
+      <span class="header-icon settings-icon">⚙️</span>
+      <span id="pendingIndicator" class="pending-indicator">Keine ausstehenden Nachrichten</span>
+      <button id="installBtn" class="install-btn hidden">Installieren</button>
+    </div>
+  </header>
+
+  <!-- Settings Menü -->
+  <div id="settings-menu" class="settings-hidden">
+    <h3>Einstellungen</h3>
+    <div class="theme-buttons">
+      <button data-theme="theme-dark-elegant">🖤 Elegant</button>
+      <button data-theme="theme-purple">💜 Lila</button>
+      <button data-theme="theme-pink">🌸 Pink</button>
+      <button data-theme="theme-blue">💙 Blau</button>
+      <button data-theme="theme-girly">🦋 Girly</button>
+    </div>
+    
+    <h4>Wallpaper</h4>
+    <div class="wallpaper-buttons">
+       <button data-wallpaper="">Kein Hintergrund</button>
+       <button data-wallpaper="wallpapers/wallpaper-butterfly.PNG">🦋 Butterfly</button>
+       <button data-wallpaper="linear-gradient(135deg, rgba(129, 79, 239, 0.35), rgba(168, 85, 247, 0.16))">✨ Soft Glow</button>
+       <button data-wallpaper="linear-gradient(135deg, rgba(71, 28, 137, 0.95), rgba(108, 69, 192, 0.7)), radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 28%)">💜 Purple Mist</button>
+      <button data-wallpaper="url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEyMDAiIHZpZXdCb3g9IjAgMCAxMjAwIDEyMDAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGIwZjFmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNDUlIiBzdG9wLWNvbG9yPSIjNWUyYjhhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFjMDUyZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjUwJSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y3ZDJmZiIgc3RvcC1vcGFjaXR5PSIwLjI4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRmMWQ3ZSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0ZXh0Z3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNDAlIiBzdG9wLWNvbG9yPSIjZmZkNGU4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNjUlIiBzdG9wLWNvbG9yPSIjZDU4NmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzlhNWNmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3dGaWx0ZXIiIHg9Ii01MCUiIHk9Ii01MCUiIHdpZHRoPSIyMDAlIiBoZWlnaHQ9IjIwMCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyMCIgcmVzdWx0PSJibHVyIi8+CiAgICAgIDxmZU1lcmdlPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iYmx1ciIvPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPgogICAgICA8L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iMTIwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI2MDAiIGN5PSIyMjAiIHI9IjI2MCIgZmlsbD0idXJsKCNnbG93KSIvPgogIDxjaXJjbGUgY3g9IjI4MCIgY3k9Ijc4MCIgcj0iMTgwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDYpIi8+CiAgPGNpcmNsZSBjeD0iOTAwIiBjeT0iODQwIiByPSIxNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wOCkiLz4KICA8cGF0aCBkPSJNMjAwIDM0MEMyNjAgMjYwIDQ2MCAyMTAgNjQwIDI0MEM4MjAgMjcwIDkxMCAzODAgOTIwIDUyMEM5MzAgNjYwIDg0MCA3ODAgNjgwIDgyMEM1MjAgODYwIDM0MCA4NDAgMjQwIDc2MEMxNDAgNjgwIDE0MCA1MjAgMjAwIDM0MFoiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz4KICA8dGV4dCB4PSI2MDAiIHk9IjcyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLHN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM2MCIgZm9udC13ZWlnaHQ9IjkwMCIgbGV0dGVyLXNwYWNpbmc9Ii0xOCIgZmlsbD0idXJsKCN0ZXh0Z3JhZCkiIGZpbHRlcj0idXJsKCNnbG93RmlsdGVyKSI+RSBLPC90ZXh0PgogIDx0ZXh0IHg9IjYwMCIgeT0iNzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsc3lzdGVtLXVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYwIiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iLTE4IiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4zNikiIHN0cm9rZS13aWR0aD0iNCI+RSBLPC90ZXh0PgogIDxnIG9wYWNpdHk9IjAuODUiPgogICAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxMiIgZmlsbD0iI2ZmOTNmZiIvPgogICAgPGNpcmNsZSBjeD0iOTgwIiBjeT0iMTYwIiByPSIxMCIgZmlsbD0iIzY2ZDRmZiIvPgogICAgPGNpcmNsZSBjeD0iODgwIiBjeT0iNTIwIiByPSI4IiBmaWxsPSIjZmJlOTZjIi8+CiAgICA8Y2lyY2xlIGN4PSI1MjAiIGN5PSI5NjAiIHI9IjEwIiBmaWxsPSIjZmZhMGQyIi8+CiAgPC9nPgo8L3N2Zz4=')">🔮 EK Ultra</button>
+      <button data-wallpaper="radial-gradient(circle at 20% 20%, rgba(255,255,255,0.14), transparent 15%), radial-gradient(circle at 80% 25%, rgba(186, 85, 255,0.12), transparent 18%), linear-gradient(180deg, #05030b, #1b0f34)">🌌 Galaxy</button>
+    </div>
+  </div>
+
+  <!-- Nachrichten -->
+  <div id="messages"></div>
+
+  <!-- Eingabe -->
+  <div id="inputArea">
+    <textarea id="messageInput" placeholder="Nachricht schreiben..."></textarea>
+    <button id="sendBtn">➤</button>
+  </div>
+
+  <!-- Main JS Entry -->
+  <script type="module" src="/src/js/main.js"></script>
+
+</body>
+</html>

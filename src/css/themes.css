@@ -1,0 +1,67 @@
+/* --- PantixS Themes (Final Version) --- */
+
+/* Default Theme (Purple) */
+.theme-purple {
+  --bg: #0f0f10;
+  --header-bg: #6d28d9;
+  --bubble-me: #4f46e5;
+  --bubble-other: #1f1f22;
+  --accent: #9333ea;
+}
+
+/* Pink Theme */
+.theme-pink {
+  --bg: #1a0f14;
+  --header-bg: #d946ef;
+  --bubble-me: #ec4899;
+  --bubble-other: #24101a;
+  --accent: #f472b6;
+}
+
+/* Blue Theme */
+.theme-blue {
+  --bg: #0d1117;
+  --header-bg: #2563eb;
+  --bubble-me: #3b82f6;
+  --bubble-other: #111827;
+  --accent: #60a5fa;
+}
+
+/* Girly Theme */
+.theme-girly {
+  --bg: #1a0f14;
+  --header-bg: #ff7ad1;
+  --bubble-me: #ff4fb2;
+  --bubble-other: #24101a;
+  --accent: #ff9adf;
+}
+
+/* Dark Elegant Theme (NEU – wie dein Startscreen) */
+.theme-dark-elegant {
+  --bg: radial-gradient(circle at top, #2b0b4a 0%, #0a0610 55%, #050308 100%);
+  --header-bg: linear-gradient(160deg, #6d28d9, #9333ea);
+  --bubble-me: linear-gradient(160deg, #4f46e5, #6d28d9);
+  --bubble-other: rgba(255, 255, 255, 0.06);
+  --accent: #b26bff;
+}
+
+/* --- Wallpaper Options --- */
+.theme-wallpaper-none {
+  --chat-wallpaper: none;
+}
+
+.theme-wallpaper-soft {
+  --chat-wallpaper: url('/src/img/wallpaper-soft.png');
+}
+
+.theme-wallpaper-butterfly {
+  --chat-wallpaper: url('/src/img/wallpaper-butterfly.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.theme-wallpaper-purple {
+  --chat-wallpaper: url('/src/img/wallpaper-purple.png');
+}
+
