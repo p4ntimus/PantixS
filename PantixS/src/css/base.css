@@ -1,0 +1,84 @@
+/* --- PantixS Base (WhatsApp Style) --- */
+:root {
+  --bg: #0f0f10;
+  --header-bg: #6d28d9;
+  --bubble-me: #4f46e5;
+  --bubble-other: #1f1f22;
+  --accent: #9333ea;
+  --text: #ffffff;
+
+  /* Wallpaper Variable (WhatsApp Prinzip) */
+  --chat-wallpaper: none;
+
+  --vh: 1vh;
+}
+
+/* --- HTML + Body --- */
+html {
+  background-color: var(--bg, #0f0f10);
+  background-image: var(--chat-wallpaper, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+
+  /* WhatsApp Style */
+  background-color: transparent;
+  background-image: none;
+
+  height: 100vh;
+  overflow: hidden;
+
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    background-image 0.35s ease;
+}
+
+/* Scrollbar minimal */
+#messages::-webkit-scrollbar {
+  width: 4px;
+}
+#messages::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+/* --- Animationen --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reaction-pop {
+  0% { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* --- Blur‑Fade Transition --- */
+.page-fade-in {
+  animation: fadeInBlur 0.35s ease forwards;
+}
+
+.page-fade-out {
+  animation: fadeOutBlur 0.35s ease forwards;
+}
+
+@keyframes fadeInBlur {
+  0% { opacity: 0; filter: blur(12px); }
+  100% { opacity: 1; filter: blur(0px); }
+}
+
+@keyframes fadeOutBlur {
+  0% { opacity: 1; filter: blur(0); }
+  100% { opacity: 0; filter: blur(12px) brightness(0.6); }
+}

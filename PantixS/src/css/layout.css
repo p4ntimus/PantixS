@@ -1,0 +1,38 @@
+/* --- Z-Index Fix --- */
+#messages,
+#inputArea,
+#chat-header {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Nachrichtenbereich: nur Layout, kein Design --- */
+#messages {
+  position: fixed;
+  top: 62px;
+  left: 0;
+  right: 0;
+  bottom: 78px;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  /* KEIN background hier – das macht chat.css */
+}
+
+/* --- Eingabebereich: nur Position + Safe-Area --- */
+#inputArea {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  /* WICHTIG: KEIN display, KEIN padding, KEIN sonstiges */
+  z-index: 10;
+}
+
+/* Keyboard-Fix bleibt */
+#inputArea.keyboard-open {
+  position: absolute;
+}
