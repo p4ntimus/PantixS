@@ -1,2 +1,0 @@
-# PantixS
-ChatApp
