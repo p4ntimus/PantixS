@@ -1,32 +1,37 @@
-// public/firebase-messaging-sw.js
-importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js');
+// ------------------------------------------------------
+// Firebase Messaging Service Worker
+// ------------------------------------------------------
 
+importScripts("https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js");
+
+// ------------------------------------------------------
+// Firebase Config (GENAU dieselbe wie in push.js)
+// ------------------------------------------------------
 firebase.initializeApp({
-  apiKey: 'AIzaSyC-hBSCx7SICKQ7ntYFcJIwgR5zsewj8hg',
-  authDomain: 'pantixs.firebaseapp.com',
-  projectId: 'pantixs',
-  storageBucket: 'pantixs.firebasestorage.app',
-  messagingSenderId: '397472052167',
-  appId: '1:397472052167:web:b769b80410f86711cd9fe2',
+  apiKey: "DEIN_API_KEY",
+  authDomain: "DEIN_AUTH_DOMAIN",
+  projectId: "DEIN_PROJECT_ID",
+  messagingSenderId: "DEINE_SENDER_ID",
+  appId: "DEINE_APP_ID"
 });
 
+// ------------------------------------------------------
+// Messaging aktivieren
+// ------------------------------------------------------
 const messaging = firebase.messaging();
 
-// Optional: Notification-Click Handling
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-      const url = '/';
-      for (const client of clientList) {
-        if (client.url.includes(url) && 'focus' in client) {
-          return client.focus();
-        }
-      }
-      if (clients.openWindow) {
-        return clients.openWindow(url);
-      }
-    })
-  );
+// ------------------------------------------------------
+// Hintergrund-Push empfangen
+// ------------------------------------------------------
+messaging.onBackgroundMessage((payload) => {
+  console.log("Background Push:", payload);
+
+  const notificationTitle = payload.notification.title;
+  const notificationOptions = {
+    body: payload.notification.body,
+    icon: "/icons/icon-192.png"
+  };
+
+  self.registration.showNotification(notificationTitle, notificationOptions);
 });
