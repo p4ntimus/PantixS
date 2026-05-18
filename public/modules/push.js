@@ -3,7 +3,7 @@ import { getMessaging, getToken, onMessage } from 'https://www.gstatic.com/fireb
 import { app, db } from './firebase.js';
 import { doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
-const VAPID_KEY = 'BJ170zNhzF2_VDc_TrvlZ3LltqwIGAtXy1ppqq-OdWwX82Dm6YvPiUXAAdHrh6dZdkgobrn3IvblPrBV_XC6ldY'; // aus Firebase Console
+const VAPID_KEY = 'BJ170zNhzF2_VDc_TrvlZ3LItqwIGAtXy1ppqq-OdWwX82Dm6YvPIUXAAdHrH6dZkdgobn3lvblPRbV_XC6ldY'; // aus Firebase Console
 
 export async function initPush(username) {
   if (!('Notification' in window) || !('serviceWorker' in navigator)) {
