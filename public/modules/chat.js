@@ -9,7 +9,7 @@ import {
   orderBy,
   doc,
   setDoc,
-} from '../core/firebase.js';
+} from './firebase.js';
 
 import { attachReactionPopup } from './reactions.js';
 
