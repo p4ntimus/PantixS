@@ -1,0 +1,133 @@
+/* --- PantixS Header (Theme‑fähig, final) --- */
+
+.chat-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  height: 62px;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Theme‑Farbe */
+  background: var(--header-bg);
+
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  box-shadow: 0 0 18px var(--accent);
+  transition: box-shadow 0.3s ease;
+
+}
+
+/* Linke Seite */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Emoji/Icon */
+.header-emoji {
+  font-size: 30px;
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* Titel + Untertitel */
+.header-titles {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.header-subtitle {
+  font-size: 13px;
+  color: #b8ffb8;
+  opacity: 0.9;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Online Punkt */
+.online-dot {
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #4ade80;
+}
+
+/* Rechte Seite */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  font-size: 20px;
+  opacity: 0.85;
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+.settings-icon {
+  cursor: pointer;
+  transform: translateY(0);
+}
+
+.header-icon:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.pending-indicator {
+  display: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.pending-indicator.active {
+  display: inline-flex;
+}
+
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.install-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.hidden {
+  display: none !important;
+}
