@@ -31,3 +31,6 @@ initPwaInstall();
 // registerServiceWorker();
 
 initChat(getUsername);
+
+// Push nach allem anderen initialisieren
+initPush(username);
