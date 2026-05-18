@@ -25,6 +25,6 @@ initSettingsMenu();
 
 initNetworkStatus();
 initPwaInstall();
-registerServiceWorker();
+// registerServiceWorker();
 
 initChat(getUsername);
