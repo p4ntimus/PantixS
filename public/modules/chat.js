@@ -13,6 +13,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { attachReactionPopup } from './reactions.js';
 
+function getUsername() {
+  return localStorage.getItem("username");
+}
+
 /* ---------------------------------------------------
    Format Zeit
 --------------------------------------------------- */
@@ -46,7 +50,7 @@ function getAvatarColor(username) {
    Chat Initialisieren
 --------------------------------------------------- */
 const messagesRef = collection(db, "messages");
-export function initChat(getUsername) {
+export function initChat() {
   const messagesDiv = document.getElementById('messages');
   const messageInput = document.getElementById('messageInput');
   const sendBtn = document.getElementById('sendBtn');
