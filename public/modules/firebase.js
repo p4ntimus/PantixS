@@ -1,7 +1,10 @@
 // Firebase Grundsetup
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
-import { getFirestore, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import {
+  getFirestore,
+  enableIndexedDbPersistence
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: 'AIzaSyC-hBSCx7SICKQ7ntYFcJIwgR5zsewj8hg',
@@ -21,7 +24,7 @@ export const analytics = getAnalytics(app);
 // Firestore initialisieren
 export const db = getFirestore(app);
 
-
+// --- Offline-Persistence aktivieren ---
 enableIndexedDbPersistence(db).catch((err) => {
   console.warn('Firestore persistence konnte nicht aktiviert werden:', err);
 });
