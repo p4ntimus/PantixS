@@ -41,6 +41,15 @@
   <script type="module">
     const STORAGE_KEY = "pantixs_username";
 
+    // Wenn Username schon gespeichert ist → direkt weiter
+  const savedName = localStorage.getItem(STORAGE_KEY);
+  if (savedName) {
+    document.body.classList.add("page-fade-out");
+    setTimeout(() => {
+      location.href = "index.html";
+    }, 350);
+  }
+    
     const input = document.getElementById("usernameInput");
     const btn = document.getElementById("startChatBtn");
 
