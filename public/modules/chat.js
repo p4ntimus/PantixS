@@ -14,7 +14,7 @@ import {
 import { attachReactionPopup } from './reactions.js';
 
 function getUsername() {
-  return localStorage.getItem("username");
+  return localStorage.getItem("pantixs_username");
 }
 
 /* ---------------------------------------------------
