@@ -12,15 +12,17 @@ const firebaseConfig = {
   appId: '1:397472052167:web:b769b80410f86711cd9fe2',
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+// App initialisieren – WICHTIG: nur EINMAL!
+export const app = initializeApp(firebaseConfig);
+
+// Analytics (optional)
+export const analytics = getAnalytics(app);
+
+// Firestore initialisieren
+export const db = getFirestore(app);
+
 
 enableIndexedDbPersistence(db).catch((err) => {
   console.warn('Firestore persistence konnte nicht aktiviert werden:', err);
 });
 
-export const app = initializeApp(firebaseConfig);
-export const analytics = getAnalytics(app);
-
-// ⭐ WICHTIG: Firestore initialisieren
-export const db = getFirestore(app);
