@@ -9,7 +9,7 @@ import {
   orderBy,
   doc,
   setDoc,
-} from './firebase.js';
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 import { attachReactionPopup } from './reactions.js';
 
@@ -401,4 +401,14 @@ function showTypingIndicator() {
 function hideTypingIndicator() {
   const el = document.getElementById('typingIndicator');
   if (el) el.remove();
+}
+
+// Push-Token speichern
+export async function savePushToken(username, token) {
+  if (!username || !token) return;
+
+  await setDoc(doc(db, "pushTokens", username), {
+    token: token,
+    updatedAt: Date.now()
+  }, { merge: true });
 }
