@@ -45,11 +45,12 @@ function getAvatarColor(username) {
 /* ---------------------------------------------------
    Chat Initialisieren
 --------------------------------------------------- */
+const messagesRef = collection(db, "messages");
 export function initChat(getUsername) {
   const messagesDiv = document.getElementById('messages');
   const messageInput = document.getElementById('messageInput');
   const sendBtn = document.getElementById('sendBtn');
-
+  
   // Basic DOM sanity checks
   if (!messagesDiv || !messageInput || !sendBtn) {
     console.warn(
