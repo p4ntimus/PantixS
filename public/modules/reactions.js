@@ -1,5 +1,5 @@
 // src/js/modules/reactions.js
-import { doc, updateDoc, db } from './firebase.js';
+import { doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '😡', '🔥', '😍', '🤯', '👀', '👏'];
 
