@@ -6,6 +6,7 @@ import {
   enableIndexedDbPersistence
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
+// --- Meine Firebase Config ---
 const firebaseConfig = {
   apiKey: 'AIzaSyC-hBSCx7SICKQ7ntYFcJIwgR5zsewj8hg',
   authDomain: 'pantixs.firebaseapp.com',
