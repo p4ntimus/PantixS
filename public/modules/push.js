@@ -33,3 +33,7 @@ export async function requestPushPermission(username) {
 onMessage(messaging, (payload) => {
   console.log("Push empfangen:", payload);
 });
+
+export function initPush(username) {
+  requestPushPermission(username);
+}
