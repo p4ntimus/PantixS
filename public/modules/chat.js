@@ -1,16 +1,16 @@
 // src/js/modules/chat.js
-import {
-  db,
-  messagesRef,
-  addDoc,
-  serverTimestamp,
-  onSnapshot,
-  query,
-  orderBy,
-  doc,
-  setDoc,
+import { db } from "./firebase.js";
+import { 
+  doc, 
+  setDoc, 
+  addDoc, 
+  updateDoc, 
+  collection, 
+  serverTimestamp, 
+  onSnapshot, 
+  query, 
+  orderBy 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
 import { attachReactionPopup } from './reactions.js';
 
 /* ---------------------------------------------------
