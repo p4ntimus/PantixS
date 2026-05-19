@@ -1,18 +1,7 @@
-// src/js/core/firebase.js
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  serverTimestamp,
-  onSnapshot,
-  query,
-  orderBy,
-  updateDoc,
-  doc,
-  setDoc,
-  enableIndexedDbPersistence,
-} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+// Firebase Grundsetup
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: 'AIzaSyC-hBSCx7SICKQ7ntYFcJIwgR5zsewj8hg',
@@ -30,17 +19,8 @@ enableIndexedDbPersistence(db).catch((err) => {
   console.warn('Firestore persistence konnte nicht aktiviert werden:', err);
 });
 
-const messagesRef = collection(db, 'messages');
+export const app = initializeApp(firebaseConfig);
+export const analytics = getAnalytics(app);
 
-export {
-  db,
-  messagesRef,
-  addDoc,
-  serverTimestamp,
-  onSnapshot,
-  query,
-  orderBy,
-  doc,
-  setDoc,
-  updateDoc,
-};
+// ⭐ WICHTIG: Firestore initialisieren
+export const db = getFirestore(app);
