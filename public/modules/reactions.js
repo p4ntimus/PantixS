@@ -1,5 +1,10 @@
 // src/js/modules/reactions.js
-import { doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { 
+  doc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+import { db } from "./firebase.js";
 
 const REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '😡', '🔥', '😍', '🤯', '👀', '👏'];
 
@@ -36,7 +41,6 @@ export function attachReactionPopup(msgElement, messageId, currentReactions, use
     showReactionPopup(msgElement, messageId, currentReactions, username);
   });
 
-  // also open popup when user clicks the small trigger button
   const trigger = msgElement.querySelector('.reaction-trigger');
   if (trigger) {
     trigger.addEventListener('click', (e) => {
@@ -47,7 +51,6 @@ export function attachReactionPopup(msgElement, messageId, currentReactions, use
 }
 
 function showReactionPopup(msgElement, messageId, currentReactions, username) {
-  // close any open popup anywhere for a cleaner UX
   document.querySelectorAll('.reaction-popup').forEach((p) => p.remove());
 
   const existing = msgElement.querySelector('.reaction-popup');
@@ -66,8 +69,6 @@ function showReactionPopup(msgElement, messageId, currentReactions, username) {
   msgElement.appendChild(popup);
   setTimeout(() => popup.classList.add('show'), 10);
 
-  // position popup based on message side (me vs other)
-  // override default centering when needed
   if (msgElement.classList.contains('me') || msgElement.classList.contains('own')) {
     popup.style.left = 'auto';
     popup.style.right = '8px';
