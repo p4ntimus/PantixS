@@ -1,15 +1,15 @@
 const CACHE_NAME = 'pantixs-v1';
 
 const ASSETS_TO_CACHE = [
-  './',
   './index.html',
   './start.html',
   './offline.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './wallpapers/wallpaper-butterfly.PNG',
-  // CSS aus src/ (diese dürfen gecached werden)
+  './wallpapers/wallpaper-butterfly.png',
+
+  // CSS (korrekte öffentliche Pfade)
   './css/base.css',
   './css/layout.css',
   './css/header.css',
@@ -24,6 +24,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
   );
+  self.skipWaiting();
 });
 
 // ACTIVATE
@@ -37,6 +38,7 @@ self.addEventListener('activate', (event) => {
       )
     )
   );
+  self.clients.claim();
 });
 
 // FETCH
@@ -47,13 +49,10 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((response) => {
-          // Nur echte Dateien cachen, keine Module
           if (
             response &&
             response.status === 200 &&
-            response.type === 'basic' &&
-            !event.request.url.includes('/modules/') &&
-            !event.request.url.includes('/main.js')
+            response.type === 'basic'
           ) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => {
