@@ -1,8 +1,9 @@
+const CACHE_NAME = 'pantixs-v1';
+
+// Messaging SW niemals cachen
 const IGNORE_CACHE = [
   '/firebase-messaging-sw.js'
 ];
-
-const CACHE_NAME = 'pantixs-v1';
 
 const ASSETS_TO_CACHE = [
   './index.html',
@@ -13,7 +14,6 @@ const ASSETS_TO_CACHE = [
   './icons/icon-512.png',
   './wallpapers/wallpaper-butterfly.png',
 
-  // CSS (korrekte öffentliche Pfade)
   './css/base.css',
   './css/layout.css',
   './css/header.css',
@@ -49,10 +49,13 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
+  // Messaging Worker niemals cachen
   if (IGNORE_CACHE.includes(url.pathname)) {
     return event.respondWith(fetch(event.request));
   }
-  
+
+  if (event.request.method !== 'GET') return;
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
