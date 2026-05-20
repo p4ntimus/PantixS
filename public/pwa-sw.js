@@ -10,13 +10,13 @@ const ASSETS_TO_CACHE = [
   './icons/icon-512.png',
   './wallpapers/wallpaper-butterfly.PNG',
   // CSS aus src/ (diese dürfen gecached werden)
-  '/src/css/base.css',
-  '/src/css/layout.css',
-  '/src/css/header.css',
-  '/src/css/chat.css',
-  '/src/css/reactions.css',
-  '/src/css/settings.css',
-  '/src/css/themes.css'
+  './css/base.css',
+  './css/layout.css',
+  './css/header.css',
+  './css/chat.css',
+  './css/reactions.css',
+  './css/settings.css',
+  './css/themes.css'
 ];
 
 // INSTALL
