@@ -1,3 +1,7 @@
+const IGNORE_CACHE = [
+  '/firebase-messaging-sw.js'
+];
+
 const CACHE_NAME = 'pantixs-v1';
 
 const ASSETS_TO_CACHE = [
@@ -43,8 +47,12 @@ self.addEventListener('activate', (event) => {
 
 // FETCH
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
 
+  if (IGNORE_CACHE.includes(url.pathname)) {
+    return event.respondWith(fetch(event.request));
+  }
+  
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
