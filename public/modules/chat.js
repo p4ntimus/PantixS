@@ -1,5 +1,5 @@
 // /modules/chat.js
-import { db, app } from "./firebase.js";
+import { db } from "./firebase.js";
 import { 
   doc, 
   setDoc, 
@@ -11,6 +11,8 @@ import {
   query, 
   orderBy 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+import { attachReactionPopup } from "./reactions.js";
 
 /* ---------------------------------------------------
    Format Zeit
@@ -28,16 +30,11 @@ function formatDateTime(timestamp) {
 
 function getAvatarColor(username) {
   const palette = [
-    '#f39c12',
-    '#e74c3c',
-    '#9b59b6',
-    '#3498db',
-    '#1abc9c',
-    '#e67e22',
-    '#16a085',
-    '#8e44ad',
+    '#f39c12','#e74c3c','#9b59b6','#3498db',
+    '#1abc9c','#e67e22','#16a085','#8e44ad',
   ];
-  const hash = Array.from(username || '?').reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const hash = Array.from(username || '?')
+    .reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return palette[hash % palette.length];
 }
 
@@ -45,18 +42,13 @@ function getAvatarColor(username) {
    Chat Initialisieren
 --------------------------------------------------- */
 const messagesRef = collection(db, "messages");
+
 export function initChat(username) {
   const messagesDiv = document.getElementById('messages');
   const messageInput = document.getElementById('messageInput');
   const sendBtn = document.getElementById('sendBtn');
-  
-  // Basic DOM sanity checks
-  if (!messagesDiv || !messageInput || !sendBtn) {
-    console.warn(
-      'Chat: fehlende DOM-Elemente (messages/messageInput/sendBtn). Chat nicht initialisiert.'
-    );
-    return;
-  }
+
+  if (!messagesDiv || !messageInput || !sendBtn) return;
 
   const PENDING_MESSAGES_KEY = 'pantixs_pending_messages';
 
@@ -64,9 +56,7 @@ export function initChat(username) {
     try {
       const saved = localStorage.getItem(PENDING_MESSAGES_KEY);
       return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
+    } catch { return []; }
   };
 
   const setPendingMessages = (items) => {
@@ -86,9 +76,7 @@ export function initChat(username) {
 
     const queue = getPendingMessages();
     if (queue.length > 0) {
-      indicator.textContent = `${queue.length} ausstehende Nachricht${
-        queue.length === 1 ? '' : 'en'
-      }`;
+      indicator.textContent = `${queue.length} ausstehende Nachricht${queue.length === 1 ? '' : 'en'}`;
       indicator.classList.add('active');
     } else {
       indicator.textContent = 'Keine ausstehenden Nachrichten';
@@ -106,8 +94,7 @@ export function initChat(username) {
     for (const message of queue) {
       try {
         await addDoc(messagesRef, message);
-      } catch (error) {
-        console.warn('Pending-Nachricht konnte nicht gesendet werden:', error);
+      } catch {
         remaining.push(message);
       }
     }
@@ -146,29 +133,17 @@ export function initChat(username) {
     msg.appendChild(bubble);
     messagesDiv.appendChild(msg);
 
-    messagesDiv.scrollTo({
-      top: messagesDiv.scrollHeight,
-      behavior: 'smooth',
-    });
+    messagesDiv.scrollTo({ top: messagesDiv.scrollHeight, behavior: 'smooth' });
   };
 
-  window.addEventListener('online', () => {
-    flushPendingMessages();
-  });
-
+  window.addEventListener('online', flushPendingMessages);
   updatePendingIndicator();
   flushPendingMessages();
-
-  /* ---------------------------------------------------
-     Typing Indicator Firestore Referenz
-  --------------------------------------------------- */
-  const typingRef = doc(db, 'typing', 'status');
 
   /* ---------------------------------------------------
      Nachricht senden
   --------------------------------------------------- */
   sendBtn.onclick = async () => {
-    // username kommt aus initChat(username)
     const text = messageInput.value.trim();
     if (!text || !username) return;
 
@@ -179,18 +154,10 @@ export function initChat(username) {
       reactions: {},
     };
 
-    const sendMessage = async () => {
-      try {
-        await addDoc(messagesRef, messagePayload);
-        return true;
-      } catch (error) {
-        console.warn('Nachricht konnte nicht an Firestore gesendet werden:', error);
-        return false;
-      }
-    };
-
     const wasOnline = navigator.onLine;
-    const sent = wasOnline ? await sendMessage() : false;
+    const sent = wasOnline
+      ? await addDoc(messagesRef, messagePayload).then(() => true).catch(() => false)
+      : false;
 
     if (!sent) {
       queuePendingMessage(messagePayload);
@@ -207,14 +174,12 @@ export function initChat(username) {
   const q = query(messagesRef, orderBy('createdAt'));
 
   onSnapshot(q, (snapshot) => {
-    // username kommt aus initChat(username)
     messagesDiv.innerHTML = '';
 
     snapshot.forEach((docSnap) => {
       const data = docSnap.data();
       const id = docSnap.id;
 
-      /* Nachricht Container */
       const msg = document.createElement('div');
       msg.className = data.user === username ? 'message me own' : 'message other';
 
@@ -238,7 +203,6 @@ export function initChat(username) {
       info.appendChild(nameSpan);
       info.appendChild(dateSpan);
 
-      /* Bubble */
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
       bubble.textContent = data.text;
@@ -246,114 +210,35 @@ export function initChat(username) {
       msg.appendChild(info);
       msg.appendChild(bubble);
 
-      /* Reaction Overlay */
-      if (data.reactions && Object.keys(data.reactions).length > 0) {
-        const stack = document.createElement('div');
-        stack.className = 'reaction-stack';
-
-        Object.entries(data.reactions).forEach(([emoji, users]) => {
-          if (!users || users.length === 0) return;
-
-          const chip = document.createElement('div');
-          chip.className = 'reaction-bubble';
-          chip.title = users.join(', ');
-
-          const emojiSpan = document.createElement('span');
-          emojiSpan.textContent = emoji;
-
-          chip.appendChild(emojiSpan);
-
-          if (users.length > 1) {
-            const countSpan = document.createElement('span');
-            countSpan.textContent = users.length;
-            chip.appendChild(countSpan);
-          }
-
-          stack.appendChild(chip);
-        });
-        // Append the reaction stack to the message container (msg)
-        // so it can sit outside the bubble and not overlap message text.
-        msg.appendChild(stack);
-
-        // small timeout to allow DOM to layout, then check for overflow
-        setTimeout(() => {
-          try {
-            const rect = stack.getBoundingClientRect();
-            const vw = window.innerWidth;
-            const margin = 8; // minimal margin to viewport edge
-
-            // If stack flows past right edge, nudge it left
-            if (rect.right > vw - margin) {
-              const overflow = rect.right - (vw - margin);
-              if (msg.classList.contains('me')) {
-                const curRight = parseFloat(getComputedStyle(stack).right) || 12;
-                stack.style.right = `${curRight + overflow}px`;
-              } else {
-                const curLeft = parseFloat(getComputedStyle(stack).left) || 12;
-                stack.style.left = `${Math.max(6, curLeft - overflow)}px`;
-              }
-            }
-
-            // If stack flows past left edge, nudge it right
-            if (rect.left < margin) {
-              const deficit = margin - rect.left;
-              if (msg.classList.contains('me')) {
-                const curRight = parseFloat(getComputedStyle(stack).right) || 12;
-                stack.style.right = `${curRight + deficit}px`;
-              } else {
-                const curLeft = parseFloat(getComputedStyle(stack).left) || 12;
-                stack.style.left = `${curLeft + deficit}px`;
-              }
-            }
-
-            // add visible class to animate in
-            stack.classList.add('visible');
-          } catch (e) {
-            // if anything fails, quietly ignore — not critical
-            console.debug('Reaction stack positioning error', e);
-            stack.classList.add('visible');
-          }
-        }, 20);
-      }
-
       const trigger = document.createElement('span');
       trigger.className = 'reaction-trigger';
       trigger.textContent = '👍';
       bubble.appendChild(trigger);
 
-      /* Reaction Popup */
       attachReactionPopup(msg, id, data.reactions || {}, username);
 
       messagesDiv.appendChild(msg);
     });
 
-    /* Smooth Scroll */
-    messagesDiv.scrollTo({
-      top: messagesDiv.scrollHeight,
-      behavior: 'smooth',
-    });
+    messagesDiv.scrollTo({ top: messagesDiv.scrollHeight, behavior: 'smooth' });
   });
 
   /* ---------------------------------------------------
      Typing Indicator senden
   --------------------------------------------------- */
+  const typingRef = doc(db, 'typing', 'status');
   let typingTimeout;
 
   messageInput.addEventListener('input', () => {
-    // username kommt aus initChat(username);
     try {
       setDoc(typingRef, { user: username, isTyping: true });
-    } catch (error) {
-      console.warn('Typing Indicator offline konnte nicht gesendet werden:', error);
-    }
+    } catch {}
 
     clearTimeout(typingTimeout);
     typingTimeout = setTimeout(() => {
       try {
         setDoc(typingRef, { user: username, isTyping: false });
-      } catch (error) {
-        console.warn('Typing Indicator offline konnte nicht gesendet werden:', error);
-      }
+      } catch {}
     }, 1200);
   });
 
@@ -362,7 +247,6 @@ export function initChat(username) {
   --------------------------------------------------- */
   onSnapshot(typingRef, (snap) => {
     const data = snap.data();
-    const username = getUsername();
 
     if (data && data.user !== username && data.isTyping) {
       showTypingIndicator();
@@ -392,10 +276,7 @@ function showTypingIndicator() {
   const messagesDiv = document.getElementById('messages');
   messagesDiv.appendChild(indicator);
 
-  messagesDiv.scrollTo({
-    top: messagesDiv.scrollHeight,
-    behavior: 'smooth',
-  });
+  messagesDiv.scrollTo({ top: messagesDiv.scrollHeight, behavior: 'smooth' });
 }
 
 function hideTypingIndicator() {
@@ -403,12 +284,14 @@ function hideTypingIndicator() {
   if (el) el.remove();
 }
 
-// Push-Token speichern
+/* ---------------------------------------------------
+   Push-Token speichern
+--------------------------------------------------- */
 export async function savePushToken(username, token) {
   if (!username || !token) return;
 
   await setDoc(doc(db, "pushTokens", username), {
-    token: token,
+    token,
     updatedAt: Date.now()
   }, { merge: true });
 }
