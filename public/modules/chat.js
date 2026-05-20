@@ -45,7 +45,7 @@ function getAvatarColor(username) {
    Chat Initialisieren
 --------------------------------------------------- */
 const messagesRef = collection(db, "messages");
-export function initChat() {
+export function initChat(username) {
   const messagesDiv = document.getElementById('messages');
   const messageInput = document.getElementById('messageInput');
   const sendBtn = document.getElementById('sendBtn');
@@ -168,7 +168,7 @@ export function initChat() {
      Nachricht senden
   --------------------------------------------------- */
   sendBtn.onclick = async () => {
-    const username = getUsername();
+    // username kommt aus initChat(username)
     const text = messageInput.value.trim();
     if (!text || !username) return;
 
@@ -207,7 +207,7 @@ export function initChat() {
   const q = query(messagesRef, orderBy('createdAt'));
 
   onSnapshot(q, (snapshot) => {
-    const username = getUsername();
+    // username kommt aus initChat(username)
     messagesDiv.innerHTML = '';
 
     snapshot.forEach((docSnap) => {
@@ -340,7 +340,7 @@ export function initChat() {
   let typingTimeout;
 
   messageInput.addEventListener('input', () => {
-    const username = getUsername();
+    // username kommt aus initChat(username);
     try {
       setDoc(typingRef, { user: username, isTyping: true });
     } catch (error) {
