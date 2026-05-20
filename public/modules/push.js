@@ -1,5 +1,10 @@
 // push.js – FINAL
 
+// Messaging Service Worker registrieren
+navigator.serviceWorker.register('/firebase-messaging-sw.js')
+  .then(() => console.log("Messaging SW registriert"))
+  .catch(err => console.error("SW Fehler:", err));
+
 import { app } from "./firebase.js";
 import { 
   getMessaging, 
