@@ -1,5 +1,5 @@
-// src/js/modules/chat.js
-import { db } from "./firebase.js";
+// /modules/chat.js
+import { db, app } from "./firebase.js";
 import { 
   doc, 
   setDoc, 
@@ -11,11 +11,32 @@ import {
   query, 
   orderBy 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+import { 
+  getMessaging, 
+  getToken, 
+  onMessage 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
+
 import { attachReactionPopup } from './reactions.js';
 
 function getUsername() {
   return localStorage.getItem("pantixs_username");
 }
+
+// ⭐ Push Messaging initialisieren
+const messaging = getMessaging(app);
+
+// ⭐ Token holen
+getToken(messaging, {
+  vapidKey: "BJ170zNhzF2_VDc_TrvlZ3LltqwIGAtXy1ppqq-OdWwX82Dm6YvPiUXAAdHrh6dZdkgobrn3IvblPrBV_XC6ldY"
+}).then((token) => {
+  if (token) {
+    console.log("Push Token:", token);
+  } else {
+    console.log("Kein Token erhalten");
+  }
+});
 
 /* ---------------------------------------------------
    Format Zeit
