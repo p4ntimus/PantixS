@@ -68,14 +68,14 @@
       }, 350);
     };
 
-    // Service Worker deaktiviert
-    // if ('serviceWorker' in navigator) {
-    //   window.addEventListener('load', () => {
-    //     navigator.serviceWorker.register('./sw.js').catch((error) => {
-    //       console.warn('Service Worker nicht registriert:', error);
-    //     });
-    //   });
-// }
+    // Service Worker aktivieren (für iPhone Installation notwendig)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((error) => {
+          console.warn('Service Worker nicht registriert:', error);
+        });
+      });
+  }
 
 
     const installBanner = document.getElementById('installBanner');
