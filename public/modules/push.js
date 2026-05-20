@@ -1,10 +1,5 @@
 // push.js – FINAL
 
-// Messaging Service Worker registrieren
-navigator.serviceWorker.register('/firebase-messaging-sw.js')
-  .then(() => console.log("Messaging SW registriert"))
-  .catch(err => console.error("SW Fehler:", err));
-
 import { app } from "./firebase.js";
 import { 
   getMessaging, 
@@ -12,6 +7,11 @@ import {
   onMessage 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
 import { savePushToken } from "./push-storage.js";
+
+// Messaging Service Worker registrieren
+navigator.serviceWorker.register('/firebase-messaging-sw.js')
+  .then(() => console.log("Messaging SW registriert"))
+  .catch(err => console.error("SW Fehler:", err));
 
 // Messaging initialisieren
 const messaging = getMessaging(app);
