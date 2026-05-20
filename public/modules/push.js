@@ -6,7 +6,7 @@ import {
   getToken, 
   onMessage 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
-import { savePushToken } from "./chat.js";
+import { savePushToken } from "./push-storage.js";
 
 // Messaging initialisieren
 const messaging = getMessaging(app);
