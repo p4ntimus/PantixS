@@ -52,3 +52,17 @@ Der Browser meldet nach dem Speichern die Nachrichten-ID an /api/push. Der Diens
 Das getrennte Projekt pantixs-test verwendet Spark und Cloud Firestore Standard in europe-west3. Der Entwicklungsbranch hat eine eigene Web-Konfiguration. E-Mail/Passwort ist aktiv, die Regeln wurden veröffentlicht und rooms/pair enthält genau zwei Testmitglieder. Beide konnten über die Firestore-API schreiben und den Verlauf mit der App-Abfrage lesen. Anonyme Zugriffe auf den Raum wurden abgewiesen. Dies ist noch kein Gerätetest.
 
 Nur erfundene Testdaten verwenden. Die Testadressen haben kein Postfach. Das Startpasswort nach der Anmeldung über „Passwort ändern“ ersetzen und sicher aufbewahren. Anmeldedaten gehören weder ins Repository noch in Fehlerberichte. Push bleibt bis zur gesonderten Einrichtung der Versandberechtigungen deaktiviert.
+
+## Firebase Hosting für das Testprojekt
+
+Die Umgebungsvariable PANTIXS_WEB_CONFIG muss die öffentliche Web-Konfiguration des Testprojekts als JSON enthalten. Die separate Konfiguration firebase.hosting.json zielt auf pantixs-test. Für die statische Testversion im Ordner v2 mit Node 22 oder 24 ausführen.
+
+```sh
+npm ci
+node build-hosting.js
+firebase deploy --config firebase.hosting.json --only hosting --project pantixs-test
+```
+
+Der zweite Schritt prüft die Web-Konfiguration und den Inhalt des Ausgabeordners. Das Standard-Build für die Vorschau und der Emulator-Build sind für diese Veröffentlichung ungeeignet. Das Hosting-Paket enthält ausschließlich die Web-App und die Hosting-Konfiguration. Der Versanddienst unter /api/push läuft hier nicht, deshalb bleibt Push in diesem Build deaktiviert.
+
+Zieladresse nach erfolgreicher Veröffentlichung ist https://pantixs-test.web.app/. Der Zugang zur Anmeldeseite ist öffentlich. Der Chat setzt die Anmeldung und die Mitgliedschaft in rooms/pair voraus. Der Browser speichert Anmeldungen getrennt je Domain. Beim Wechsel von Vercel einmal neu anmelden und die neue Adresse zum Home-Bildschirm hinzufügen.
