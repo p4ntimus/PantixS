@@ -16,12 +16,15 @@
 </header>
 <form hidden id="login">
 <h1>Privater Chat</h1>
-<p>Lokaler Firebase-Test · Nur Testkonten verwenden</p>
+<p id="environment">Lokaler Firebase-Test · Nur Testkonten verwenden</p>
 <label>E-Mail<input id="mail" type="email" required autocomplete="username"></label>
 <label>Passwort<input id="pass" type="password" required autocomplete="current-password"></label>
+<label class="remember"><input id="remember" type="checkbox">Auf diesem Gerät angemeldet bleiben</label>
 <button>Anmelden</button>
 </form>
 <div id="banner" hidden>Nur auf diesem Gerät · Neuladen löscht die Vorschau.</div>
+<button id="push" hidden>Mitteilungen aktivieren</button>
+<div role="status" id="pushStatus"></div>
 <section id="history" hidden aria-label="Verlauf" tabindex="0">
 <button id="more" hidden>Ältere Nachrichten</button>
 <div id="list"></div></section>

@@ -27,3 +27,7 @@ textarea{flex:1;resize:none;min-width:0;max-height:135px;background:#302c46}
 #compose button,#login button,dialog button{background:#ccacff;color:#24163f}
 #compose button{padding:10px;width:46px;height:46px;border-radius:50%}
 header img{border-radius:50%}header{flex-wrap:wrap}#compose button{flex-shrink:0}textarea::placeholder{color:#c3b9d8}
+.remember{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px}
+#remember{width:20px;min-height:20px;margin:0}
+#push{align-self:center;margin:6px}
+#pushStatus:not(:empty){text-align:center;font-size:14px;padding:8px}

@@ -33,8 +33,10 @@ export function channel(db, room) {
       return () => {active = false; stop();};
     },
     async older(last) { return (await getDocsFromServer(page(last))).docs; },
-    send(uid, text) {
-      return setDoc(doc(ref), {sender:uid, text:text.trim(), createdAt:serverTimestamp()});
+    async send(uid, text) {
+      const message=doc(ref);
+      await setDoc(message, {sender:uid, text:text.trim(), createdAt:serverTimestamp()});
+      return message.id;
     }
   };
 }

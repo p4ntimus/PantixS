@@ -26,6 +26,8 @@ function reset() {
   version++;
   close();
   close=()=>{};
+  $('#push').hidden=true;
+  $('#pushStatus').textContent='';
   list.replaceChildren();
   form.reset();
   login.reset();
@@ -40,8 +42,8 @@ function ready(uid,chat) {
   const current=version, nodes=new Map();
   let cursor, loading=false, sending=false;
   historyBox.hidden=form.hidden=false;
-  leave.hidden=!LOCAL;
-  state.textContent=LOCAL?'Privater Testchat':'Chatvorschau';
+  leave.hidden=!(LOCAL || STAGING);
+  state.textContent=(LOCAL || STAGING)?'Privater Testchat':'Chatvorschau';
   function draw(rows, prepend=false) {
     if (version!==current) return;
     const atBottom=historyBox.scrollHeight-historyBox.scrollTop-historyBox.clientHeight<60;
@@ -120,19 +122,20 @@ function ready(uid,chat) {
     }
   };
 }
-if (LOCAL) {
+if (LOCAL || STAGING) {
+  if(STAGING) $('#environment').textContent='Testumgebung · Nur Testdaten verwenden';
   session=require('./local.js').local(ready,()=>{
     reset();
     login.hidden=false;
-    state.textContent='Lokale Testumgebung';
+    state.textContent=LOCAL?'Lokale Testumgebung':'PantixS · Testumgebung';
   },error);
   login.onsubmit=async event=>{
     event.preventDefault();
     error('');
-    try {await session.login($('#mail').value,$('#pass').value);}
+    try {await session.login($('#mail').value,$('#pass').value,$('#remember').checked);}
     catch {error('Anmeldung fehlgeschlagen. Bitte Testkonto und Verbindung prüfen.');}
   };
-  leave.onclick=()=>session.logout();
+  leave.onclick=()=>session.logout().catch(()=>error('Abmeldung noch offen. Verbindung prüfen und erneut versuchen.'));
 } else {
   $('#banner').hidden=false;
   let append, seq=0;
