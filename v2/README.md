@@ -2,6 +2,20 @@
 
 Stand 18.12.2026. Nur Entwicklung. Das bestehende Firebase-Projekt und der Chat unter public bleiben unberührt. Ohne Testkonfiguration baut Vercel die flüchtige Vorschau. Vor einer Übernahme in main die Deployment-Konfiguration neu entscheiden, da sonst die Vorschau die alte App ersetzen würde.
 
+## Am Windows-PC fortsetzen
+
+1. Das bereits vorbereitete Archiv `PantixS-Hosting.zip` entpacken. Es enthält den fertigen Test-Build. Ein erneuter Build ist dafür nicht nötig.
+2. Im entpackten Ordner neben `firebase.hosting.json` die Eingabeaufforderung öffnen. Node.js und npm müssen verfügbar sein.
+3. Mit dem Google-Konto des Projekts PantixS Test anmelden und erst nach erfolgreicher Anmeldung den zweiten Befehl ausführen.
+
+```bat
+npx --yes firebase-tools@14.27.0 login
+npx --yes firebase-tools@14.27.0 deploy --only hosting --project pantixs-test --config firebase.hosting.json
+```
+
+4. Nach „Deploy complete!“ [die neue Testadresse](https://pantixs-test.web.app/) im privaten Browserfenster prüfen. Die PantixS-Anmeldung sollte direkt erscheinen.
+5. Mit Testkonto A und B auf getrennten Geräten anmelden. Die alte Vercel-Adresse in den Kontounterlagen durch die neue Testadresse ersetzen. Nur Testtexte verwenden. Ergebnisse im [Testprotokoll](../docs/TESTS.md) ergänzen.
+
 ## Lokal starten
 
 Node 22 oder 24, Java 21 und Firebase CLI 14 im PATH verwenden. Alle folgenden Befehle im Verzeichnis v2 ausführen. Die App verwendet die beiden vorhandenen Symbole aus dem übergeordneten Projekt.

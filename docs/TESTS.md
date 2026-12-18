@@ -2,7 +2,7 @@
 
 [Übersicht](../README.md) · [Technik](TECHNIK.md) · [Projektplan](PLAN.md)
 
-**Stand 18.12.2026** · Frühere Beobachtung aus dem Alltag: Textversand und Lesen funktionierten in beide Richtungen. Die iPhone-Installation und Push auf beiden Geräten scheiterten. Alle folgenden Wiederholungstests sind offen.
+**Stand 18.12.2026** · Frühere Beobachtung aus dem Alltag: Textversand und Lesen funktionierten in beide Richtungen. Die iPhone-Installation und Push auf beiden Geräten scheiterten. Die Ergebnisse für Version 2.0 stehen unten. Die Tests auf echten Mobilgeräten bleiben offen.
 
 ## Vorbereitung
 
@@ -32,4 +32,8 @@ Für jeden Durchlauf eine Zeile eintragen. Frühere Ergebnisse stehen lassen.
 
 | Datum | Commit | Gerät, System, Browser | Test-ID und Richtung | Ergebnis | Beobachtung und nächster Schritt |
 | --- | --- | --- | --- | --- | --- |
-| – | – | – | – | offen | Erster Durchlauf steht aus |
+| 18.12.2026 | 3952c49 | Firebase-Emulatoren | 01, 04–05 teilweise | bestanden im Emulator | Konto C und Gast abgewiesen. Empfängerwahl und doppelte Aufrufe mit simuliertem Push-Transport geprüft. |
+| 18.12.2026 | 9997988 | Firestore Frankfurt, API | 01 teilweise | bestanden | A und B haben geschrieben und beide Nachrichten gelesen. Anonymer Zugriff abgewiesen. Konto C nur lokal geprüft. |
+| 18.12.2026 | 9997988 | Chromium und Emulator | Anmeldung | bestanden | Passwortwechsel, optionale dauerhafte Anmeldung und Abmelden geprüft. |
+| 18.12.2026 | 59258b3 | Hosting-Emulator, Chromium | Vorbereitung 02–03 | bestanden | Testanmeldung und Installationshilfe laden. Paket mit dem lokalen Build abgeglichen. |
+| – | – | iPhone und Android | 01–08 | offen | Nach Veröffentlichung zuerst Anmeldung und Nachrichtenaustausch testen. Push benötigt einen zusätzlichen Versanddienst. |

@@ -1,6 +1,12 @@
 # 🦋 PantixS
 
-**Entwicklungsbranch 2.0** · [Testchat, Emulatoren und Testergebnisse](v2/README.md). Die Vorschau arbeitet nur mit Beispieldaten. Der folgende Überblick beschreibt den bisherigen Prototyp.
+## PantixS 2.0 · Stand 18.12.2026
+
+**Nächster Schritt am PC** · [Geprüftes Hosting-Paket veröffentlichen](v2/README.md#am-windows-pc-fortsetzen). Der Firebase-Testchat ist eingerichtet. Die Website ist noch nicht veröffentlicht.
+
+Zwei Testkonten haben in Frankfurt erfolgreich geschrieben und gelesen. Die Installation auf Android und iPhone sowie die Zustellung bei gesperrtem Bildschirm stehen noch aus. [Testprotokoll](docs/TESTS.md) · [Projektplan](docs/PLAN.md)
+
+## Bisheriger Prototyp auf main
 
 PantixS entstand als Vater-Tochter-Projekt. Das erste Ziel ist ein privater Chat, den zwei Menschen auf Android und iPhone jeden Tag zuverlässig nutzen können. Wenn sich das bewährt, soll daraus ein Messenger für weitere Kontakte werden.
 

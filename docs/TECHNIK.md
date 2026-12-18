@@ -2,7 +2,13 @@
 
 [Übersicht](../README.md) · [Projektplan](PLAN.md) · [Tests](TESTS.md)
 
-## Bestand am 18.12.2026
+## PantixS 2.0 · Testbetrieb
+
+Der Branch `feature/pantixs-2.0` nutzt das getrennte Firebase-Projekt `pantixs-test` mit Firestore Standard in Frankfurt und Anmeldung per E-Mail und Passwort. Der Raum `rooms/pair` ist für zwei Konto-IDs eingerichtet. [Regeln](../v2/firestore.rules) · [Hosting-Konfiguration](../v2/firebase.hosting.json)
+
+Der statische Build enthält die Anmeldung und den Chat. Der Server unter `/api/push` wird von Firebase Hosting in dieser Konfiguration nicht bereitgestellt. Push bleibt deaktiviert. Die Testadresse ist erst nach der Veröffentlichung nutzbar. Zugangsdaten gehören ausschließlich in die getrennten persönlichen Testunterlagen.
+
+## Altbestand auf main am 18.12.2026
 
 Vercel führt für das Projekt `pantix-s` den [Produktionsstand 808dd52](https://github.com/p4ntimus/PantixS/commit/808dd5241ae3b85f5c1a013756c292ed510c99d5) aus dem Branch `main` als bereit. Die Zuordnung zu GitHub Pages ist ungeklärt. Der Status des Deployments sagt nichts über die Zustellung von Nachrichten aus.
 

@@ -2,6 +2,13 @@
 
 [Übersicht](../README.md) · [Technik](TECHNIK.md) · [Tests](TESTS.md)
 
+## Aktueller Stand · 18.12.2026
+
+- **Erledigt** · Firebase-Testprojekt auf Spark, geschützte Unterhaltung für zwei Konten, erster Datenaustausch, Passwortwechsel im Emulator und Prüfung des Hosting-Pakets.
+- **Am PC** · [Firebase Hosting veröffentlichen](../v2/README.md#am-windows-pc-fortsetzen). Die lokale Firebase CLI hatte keine angemeldete Sitzung. Die Cloud Shell war nicht erreichbar.
+- **Danach** · Erst die Anmeldung und den Chat auf zwei Geräten prüfen. Anschließend die Installation und später Push separat testen.
+- **Unverändert** · Die bisherige PantixS-App, Pantilist und dessen Vercel-Freigabe bleiben bestehen. Kein kostenpflichtiger Tarif wurde aktiviert.
+
 ## Ziel und Reihenfolge
 
 | Schritt | Arbeit | Überprüfbares Ergebnis |
