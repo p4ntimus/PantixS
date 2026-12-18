@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181628">
+<title>PantixS · Panticloud</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+<main>
+<header>
+<img src="./icon-512.png" alt="" width="44" height="44">
+<div><strong>PantixS</strong><small id="state" role="status">Startet …</small></div>
+<button id="install">Installieren</button><button id="leave" hidden>Abmelden</button>
+</header>
+<form hidden id="login">
+<h1>Privater Chat</h1>
+<p>Lokaler Firebase-Test · Nur Testkonten verwenden</p>
+<label>E-Mail<input id="mail" type="email" required autocomplete="username"></label>
+<label>Passwort<input id="pass" type="password" required autocomplete="current-password"></label>
+<button>Anmelden</button>
+</form>
+<div id="banner" hidden>Nur auf diesem Gerät · Neuladen löscht die Vorschau.</div>
+<section id="history" hidden aria-label="Verlauf" tabindex="0">
+<button id="more" hidden>Ältere Nachrichten</button>
+<div id="list"></div></section>
+<div id="notice" role="alert"></div>
+<form hidden id="compose">
+<textarea rows="1" maxlength="2000" placeholder="Nachricht schreiben …" aria-label="Nachricht"></textarea>
+<button aria-label="Senden" disabled><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+</form>
+<dialog><h2>PantixS installieren</h2><p id="steps"></p><form method="dialog"><button>Verstanden</button></form></dialog>
+</main></html>

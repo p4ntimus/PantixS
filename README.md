@@ -1,5 +1,7 @@
 # 🦋 PantixS
 
+**Entwicklungsbranch 2.0** · [Testchat, Emulatoren und Testergebnisse](v2/README.md). Die Vorschau arbeitet nur mit Beispieldaten. Der folgende Überblick beschreibt den bisherigen Prototyp.
+
 PantixS entstand als Vater-Tochter-Projekt. Das erste Ziel ist ein privater Chat, den zwei Menschen auf Android und iPhone jeden Tag zuverlässig nutzen können. Wenn sich das bewährt, soll daraus ein Messenger für weitere Kontakte werden.
 
 **Stand am 18. Dezember 2026** · Prototyp · [Geprüfter Quellstand](https://github.com/p4ntimus/PantixS/tree/808dd5241ae3b85f5c1a013756c292ed510c99d5)

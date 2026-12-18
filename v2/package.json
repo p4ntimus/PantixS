@@ -1,0 +1,12 @@
+{
+  "name": "pantixs-v2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "emulate": "firebase emulators:start --project demo-pantixs --only auth,firestore",
+    "test": "firebase emulators:exec --project demo-pantixs --only auth,firestore \"node --test test/*.test.js\""
+  },
+  "dependencies": {"firebase":"^12.0.0"},
+  "devDependencies": {"esbuild":"^0.25.0","@firebase/rules-unit-testing":"^5.0.0"}
+}

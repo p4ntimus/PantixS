@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;color:#f8f6ff;background:#0f0d1b}
+body{margin:0}
+main{max-width:760px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 85% 22%,#33224788,transparent 58%),#171524;padding-top:env(safe-area-inset-top)}
+header,#compose{display:flex;gap:10px;align-items:center;padding:14px;background:#1e1b30}
+header div{flex:1}
+strong{font-size:20px;letter-spacing:-.6px}
+small{display:block;color:#c5bddd;font-size:12px}
+button,input,textarea{font:inherit;color:inherit;border:none;border-radius:20px;background:#37314e;padding:10px 15px;min-height:44px}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{background:#554872}
+button:disabled{opacity:.55}
+#login,dialog{margin:auto;padding:24px;width:min(94%,400px);background:#26223b;border:none;border-radius:24px}
+dialog::backdrop{background:#090613be}
+input{display:block;width:100%;margin:5px 0 16px}
+#banner,#notice{text-align:center;font-size:13px;background:#302942;padding:8px;color:#ded6f7}
+#notice{color:#ffd4af}#notice:empty{display:none}
+#history{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 14px;overflow-anchor:none}
+#more{margin:0 auto 18px;display:block}
+#list{display:flex;flex-direction:column;gap:10px}
+article{max-width:82%;background:#302c46;border-radius:19px 19px 19px 5px;padding:10px 14px 7px;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.mine{align-self:flex-end;background:linear-gradient(115deg,#7042c4,#8342ac);border-radius:19px 19px 5px}
+time{display:block;text-align:right;font-size:11px;color:#ece3ff;margin-top:3px}
+#compose{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+textarea{flex:1;resize:none;min-width:0;max-height:135px;background:#302c46}
+#compose button,#login button,dialog button{background:#ccacff;color:#24163f}
+#compose button{padding:10px;width:46px;height:46px;border-radius:50%}
+header img{border-radius:50%}header{flex-wrap:wrap}#compose button{flex-shrink:0}textarea::placeholder{color:#c3b9d8}

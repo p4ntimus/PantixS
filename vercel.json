@@ -1,0 +1,5 @@
+{
+  "installCommand": "npm ci --prefix v2 --include=dev",
+  "buildCommand": "npm run build --prefix v2",
+  "outputDirectory": "v2/dist"
+}
