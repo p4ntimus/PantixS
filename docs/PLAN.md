@@ -17,8 +17,22 @@ Als Praxistest schlagen wir vier Wochen zu zweit vor. Erst danach über einen gr
 ## Entscheidungen vom 18.12.2026
 
 - **Festgelegt** · Der private Chat hat Vorrang. Ein öffentlicher Messenger und Monetarisierung bleiben mögliche spätere Schritte.
-- **Empfehlung** · Die Fehler zunächst im bestehenden JavaScript- und Firebase-Aufbau isolieren. Ein Wechsel zu React, TypeScript oder Supabase lässt sich danach anhand von Aufwand, Kosten und Ergebnis beurteilen.
+- **Empfehlung** · Die Fehler zunächst im bestehenden JavaScript- und Firebase-Aufbau isolieren. Einen späteren Wechsel erst anhand von Aufwand, Kosten und Testergebnissen beurteilen.
 - **Offen** · Umgang mit alten Verläufen, Anmeldeverfahren, Ende-zu-Ende-Verschlüsselung und Finanzierung. Vor einer Migration klären, wie die Beteiligten alte Daten behalten oder löschen können.
+
+## Punchy Cloud und Geschäftsmodell
+
+PantixS und Pantilist sollen künftig unter dem gemeinsamen Namen **Punchy Cloud** laufen. Das Gewerbe ist noch nicht angemeldet. Für beide Projekte gilt bis zur Gründung die Entscheidung des Projektinhabers, auf Werbung, kostenpflichtige Tarife und sonstige Monetarisierung zu verzichten. Danach werden Modelle, Kosten und Startzeitpunkt gesondert entschieden. Es gibt keine automatische Freischaltung.
+
+## Nachrichtenverlauf
+
+**Beschlossen für die Umsetzung** · Beim Öffnen einer Unterhaltung höchstens die 30 neuesten Nachrichten laden. Ältere Nachrichten beim Hochscrollen über einen Abfragecursor nachladen. Die Zahl 30 begrenzt den ersten Abruf. Sie bestimmt weder die Lebensdauer noch die Zugriffsrechte einer Nachricht.
+
+**Abnahmetest** · Bei 65 Testnachrichten zuerst 36–65 anzeigen. Beim Hochscrollen folgen 6–35 und 1–5. Trifft zwischenzeitlich Nachricht 66 ein, müssen am Ende alle 66 Nachrichten genau einmal und in richtiger Reihenfolge sichtbar sein.
+
+**Offene Tarifidee** · Für den kostenlosen Tarif wurde ein Verlauf von 30 Tagen vorgeschlagen, für höhere Stufen ein längerer Zeitraum. Ein Zugriffslimit, eine Aufbewahrungsfrist für Sicherungen und das endgültige Löschen sind drei verschiedene Entscheidungen. Keine davon ist beschlossen. Bestehende Nachrichten bleiben von dieser Planung unberührt.
+
+Vor einer Umsetzung klären, was bei unterschiedlichen Tarifen im selben Chat und bei einem Tarifwechsel passiert. Empfehlung für die Prüfung: Textverläufe erhalten und zunächst zusätzlichen Medienspeicher oder längere Mediensicherungen anbieten. Eine automatische Löschung nur als klar erkennbare, gemeinsam gewählte Chatfunktion prüfen.
 
 ## Kosten vor dem Ausbau messen
 
@@ -35,7 +49,7 @@ Vor einem kostenpflichtigen Schritt Tarif, Ausgabenlimit und Warnschwelle festle
 
 ## Backendvergleich vom 18.12.2026
 
-**Empfehlung zur Entscheidung** · Für den Zwei-Personen-Test Firestore behalten. Kein Tarifwechsel beschlossen. Die vorhandene Anwendung nutzt bereits Firebase, und Firestore kann lokal gepufferte Schreibvorgänge nach einer Netzunterbrechung synchronisieren. Die bisherige eigene Warteschlange auf Doppelversand prüfen. Authentifizierung und Mitgliedschaftsregeln fehlen als geprüfte Grundlage in beiden Varianten.
+**Entschieden am 18.12.2026** · Für den Zwei-Personen-Test bleibt PantixS bei Firebase mit Cloud Firestore. Kein Tarifwechsel beschlossen. Die vorhandene Anwendung nutzt bereits Firebase, und Firestore kann lokal gepufferte Schreibvorgänge nach einer Netzunterbrechung synchronisieren. Die bisherige eigene Warteschlange auf Doppelversand prüfen. Authentifizierung und Mitgliedschaftsregeln fehlen als geprüfte Grundlage in beiden Varianten.
 
 **Push** · FCM ist kostenfrei. Für eine bereitgestellte Firebase Cloud Function ist Blaze erforderlich. Vor der Aktivierung Tarif und vorhandene Funktionen prüfen. Ohne Tarifwechsel zuerst lokal im Emulator testen. Für echten automatischen Versand alternativ einen vorhandenen vertrauenswürdigen Server mit geprüftem Tarif nutzen. Supabase unterstützt ebenfalls FCM über einen Datenbank-Webhook und eine Edge Function. Der Dienstwechsel allein behebt weder die iPhone-Installation noch die Worker-Konfiguration.
 
