@@ -20,9 +20,9 @@ Als Praxistest schlagen wir vier Wochen zu zweit vor. Erst danach über einen gr
 - **Empfehlung** · Die Fehler zunächst im bestehenden JavaScript- und Firebase-Aufbau isolieren. Einen späteren Wechsel erst anhand von Aufwand, Kosten und Testergebnissen beurteilen.
 - **Offen** · Umgang mit alten Verläufen, Anmeldeverfahren, Ende-zu-Ende-Verschlüsselung und Finanzierung. Vor einer Migration klären, wie die Beteiligten alte Daten behalten oder löschen können.
 
-## Punchy Cloud und Geschäftsmodell
+## Panticloud und Geschäftsmodell
 
-PantixS und Pantilist sollen künftig unter dem gemeinsamen Namen **Punchy Cloud** laufen. Das Gewerbe ist noch nicht angemeldet. Für beide Projekte gilt bis zur Gründung die Entscheidung des Projektinhabers, auf Werbung, kostenpflichtige Tarife und sonstige Monetarisierung zu verzichten. Danach werden Modelle, Kosten und Startzeitpunkt gesondert entschieden. Es gibt keine automatische Freischaltung.
+PantixS und Pantilist sollen künftig unter dem gemeinsamen Namen **Panticloud** laufen. Das Gewerbe ist noch nicht angemeldet. Für beide Projekte gilt bis zur Gründung die Entscheidung des Projektinhabers, auf Werbung, kostenpflichtige Tarife und sonstige Monetarisierung zu verzichten. Danach werden Modelle, Kosten und Startzeitpunkt gesondert entschieden. Es gibt keine automatische Freischaltung.
 
 ## Nachrichtenverlauf
 
