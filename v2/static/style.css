@@ -31,3 +31,4 @@ header img{border-radius:50%}header{flex-wrap:wrap}#compose button{flex-shrink:0
 #remember{width:20px;min-height:20px;margin:0}
 #push{align-self:center;margin:6px}
 #pushStatus:not(:empty){text-align:center;font-size:14px;padding:8px}
+#account{text-align:center}#change{background:transparent;color:#d2bcf7}#updateError{color:#ffd4af}#cancel{background:#433a5c;color:white}#login{overflow:auto}

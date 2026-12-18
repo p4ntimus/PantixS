@@ -1,5 +1,5 @@
 import {initializeApp} from 'firebase/app';
-import {initializeAuth,browserLocalPersistence,browserSessionPersistence,setPersistence,connectAuthEmulator,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
+import {initializeAuth,updatePassword,browserLocalPersistence,browserSessionPersistence,setPersistence,connectAuthEmulator,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'firebase/auth';
 import {getFirestore,connectFirestoreEmulator,doc,getDocFromServer} from 'firebase/firestore';
 import {channel} from './messages.js';
 
@@ -34,6 +34,7 @@ export function local(ready, showLogin, error) {
       await setPersistence(auth,remember?browserLocalPersistence:browserSessionPersistence);
       return signInWithEmailAndPassword(auth,email,password);
     },
+    changePassword(password){return updatePassword(auth.currentUser,password);},
     async logout(){await push?.disconnect();await signOut(auth);}
   };
 }

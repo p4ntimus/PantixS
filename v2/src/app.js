@@ -18,7 +18,7 @@ install.onclick=async()=>{
   $('#steps').textContent=apple
     ? 'Öffne diese Seite in Safari. Tippe auf Teilen und dann auf „Zu Home-Bildschirm hinzufügen“. Falls angeboten, aktiviere „Als Web-App öffnen“. Tippe auf „Hinzufügen“ und starte PantixS über das neue Symbol.'
     : 'Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“. Auf dem iPhone findest du die Option in Safari unter „Teilen“.';
-  $('dialog').showModal();
+  $('#installBox').showModal();
 };
 
 let session, close=()=>{}, version=0;
@@ -26,6 +26,8 @@ function reset() {
   version++;
   close();
   close=()=>{};
+  $('#account').hidden=true;
+  $('#passwordBox').close();
   $('#push').hidden=true;
   $('#pushStatus').textContent='';
   list.replaceChildren();
@@ -42,7 +44,7 @@ function ready(uid,chat) {
   const current=version, nodes=new Map();
   let cursor, loading=false, sending=false;
   historyBox.hidden=form.hidden=false;
-  leave.hidden=!(LOCAL || STAGING);
+  $('#account').hidden=leave.hidden=!(LOCAL || STAGING);
   state.textContent=(LOCAL || STAGING)?'Privater Testchat':'Chatvorschau';
   function draw(rows, prepend=false) {
     if (version!==current) return;
@@ -134,6 +136,27 @@ if (LOCAL || STAGING) {
     error('');
     try {await session.login($('#mail').value,$('#pass').value,$('#remember').checked);}
     catch {error('Anmeldung fehlgeschlagen. Bitte Testkonto und Verbindung prüfen.');}
+  };
+  const box=$('#passwordBox'), update=$('#update');
+  $('#change').onclick=()=>box.showModal();
+  $('#cancel').onclick=()=>box.close();
+  box.onclose=()=>{update.reset();$('#updateError').textContent='';};
+  update.onsubmit=async event=>{
+    event.preventDefault();
+    const password=$('#newPassword').value;
+    if(password!==$('#repeat').value){
+      $('#updateError').textContent='Die Passwörter stimmen nicht überein.';
+      return;
+    }
+    $('#save').disabled=true;
+    try {
+      await session.changePassword(password);
+      box.close();
+      error('Passwort geändert.');
+    } catch (e) {
+      $('#updateError').textContent=e.code==='auth/requires-recent-login'?
+        'Melde dich zuerst erneut an.':'Änderung fehlgeschlagen. Prüfe Verbindung und Passwort.';
+    } finally {$('#save').disabled=false;}
   };
   leave.onclick=()=>session.logout().catch(()=>error('Abmeldung noch offen. Verbindung prüfen und erneut versuchen.'));
 } else {

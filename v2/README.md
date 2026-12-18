@@ -46,3 +46,9 @@ Der Browser meldet nach dem Speichern die Nachrichten-ID an /api/push. Der Diens
 **Grenzen des Tests** · Bei sofortigem Schließen des Tabs, einem Verbindungsfehler oder einem Ausfall nach Reservierung kann Push ausbleiben. Es gibt noch keine dauerhafte Versandwarteschlange. Alte Reservierungen und Geräte benötigen vor einem größeren Test ein Bereinigungskonzept. Für die spätere Freigabe müssen außerdem Anmeldebeschränkung, Versandlimits, Dienstkonto-Berechtigungen und Kontowechsel auf gemeinsam genutzten Geräten geprüft werden.
 
 **Nachweis** · npm test prüft Firestore-Regeln, Seitenwechsel und Empfängerwahl mit einem simulierten FCM-Transport. Zwei parallele Versandaufrufe erzeugten einen Auftrag. Der Chromium-Test bestätigte den Austausch, die Sperre von Konto C, die optionale Anmeldung über das Schließen des Tabs hinaus und den Logout. Reale Hintergrundzustellung bleibt offen.
+
+## Testbetrieb in Frankfurt · 18.12.2026
+
+Das getrennte Projekt pantixs-test verwendet Spark und Cloud Firestore Standard in europe-west3. Der Entwicklungsbranch hat eine eigene Web-Konfiguration. E-Mail/Passwort ist aktiv, die Regeln wurden veröffentlicht und rooms/pair enthält genau zwei Testmitglieder. Beide konnten über die Firestore-API schreiben und den Verlauf mit der App-Abfrage lesen. Anonyme Zugriffe auf den Raum wurden abgewiesen. Dies ist noch kein Gerätetest.
+
+Nur erfundene Testdaten verwenden. Die Testadressen haben kein Postfach. Das Startpasswort nach der Anmeldung über „Passwort ändern“ ersetzen und sicher aufbewahren. Anmeldedaten gehören weder ins Repository noch in Fehlerberichte. Push bleibt bis zur gesonderten Einrichtung der Versandberechtigungen deaktiviert.

@@ -23,6 +23,15 @@
 <button>Anmelden</button>
 </form>
 <div id="banner" hidden>Nur auf diesem Gerät · Neuladen löscht die Vorschau.</div>
+<div id="account" hidden><button id="change">Passwort ändern</button></div>
+<dialog id="passwordBox"><form id="update">
+<h2>Passwort ändern</h2>
+<p>Notiere dein neues Passwort sicher. Die Testadresse empfängt keine E-Mails zur Wiederherstellung.</p>
+<label>Neues Passwort<input type="password" id="newPassword" minlength="12" required autocomplete="new-password" placeholder="Mindestens 12 Zeichen"></label>
+<label>Passwort wiederholen<input type="password" id="repeat" required autocomplete="new-password"></label>
+<p id="updateError" role="alert"></p>
+<button type="button" id="cancel">Abbrechen</button> <button id="save">Speichern</button>
+</form></dialog>
 <button id="push" hidden>Mitteilungen aktivieren</button>
 <div role="status" id="pushStatus"></div>
 <section id="history" hidden aria-label="Verlauf" tabindex="0">
@@ -33,5 +42,5 @@
 <textarea rows="1" maxlength="2000" placeholder="Nachricht schreiben …" aria-label="Nachricht"></textarea>
 <button aria-label="Senden" disabled><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
 </form>
-<dialog><h2>PantixS installieren</h2><p id="steps"></p><form method="dialog"><button>Verstanden</button></form></dialog>
+<dialog id="installBox"><h2>PantixS installieren</h2><p id="steps"></p><form method="dialog"><button>Verstanden</button></form></dialog>
 </main></html>
