@@ -32,3 +32,29 @@ Ziel für den Prototyp sind 0 € zusätzliche laufende Kosten. Ob das gelingt, 
 | Hosting und weitere feste Gebühren | Monatliche Grundkosten |
 
 Vor einem kostenpflichtigen Schritt Tarif, Ausgabenlimit und Warnschwelle festlegen. Pro aktivem Konto die Gesamtkosten durch die Zahl aktiver Konten teilen. Für eine spätere Finanzierung zuerst freiwillige Designs oder zusätzlichen Speicher prüfen. Preise und Zahlungsbereitschaft sind offen. Keine privaten Nachrichteninhalte für diese Messung erfassen.
+
+## Backendvergleich vom 18.12.2026
+
+**Empfehlung zur Entscheidung** · Für den Zwei-Personen-Test Firestore behalten. Kein Tarifwechsel beschlossen. Die vorhandene Anwendung nutzt bereits Firebase, und Firestore kann lokal gepufferte Schreibvorgänge nach einer Netzunterbrechung synchronisieren. Die bisherige eigene Warteschlange auf Doppelversand prüfen. Authentifizierung und Mitgliedschaftsregeln fehlen als geprüfte Grundlage in beiden Varianten.
+
+**Push** · FCM ist kostenfrei. Für eine bereitgestellte Firebase Cloud Function ist Blaze erforderlich. Vor der Aktivierung Tarif und vorhandene Funktionen prüfen. Ohne Tarifwechsel zuerst lokal im Emulator testen. Für echten automatischen Versand alternativ einen vorhandenen vertrauenswürdigen Server mit geprüftem Tarif nutzen. Supabase unterstützt ebenfalls FCM über einen Datenbank-Webhook und eine Edge Function. Der Dienstwechsel allein behebt weder die iPhone-Installation noch die Worker-Konfiguration.
+
+### Vergleichsrechnung für 30 Tage
+
+Pro täglich aktivem Konto 20 gesendete Texte, zwei Geräte mit aktivem Abo je Nachricht und zwei weitere Verlaufsabrufe mit je 30 Dokumenten pro Konto und Tag. Eine Versandfunktion je Text. Daraus folgen pro Konto und Tag 20 Writes, 100 Reads und 40 Supabase-Änderungsereignisse. Reine Modellwerte in US-Dollar. Firestore Standard nutzt hier den veröffentlichten Beispielpreis für Iowa, die echte Projektregion ist offen.
+
+| Täglich aktiv | Texte im Monat | Firestore Reads + Writes | Supabase Tarif + Realtime | Aufrufe der Versandfunktion Firebase / Supabase |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 1.200 | 0 | 0 | 0 / 0 |
+| 100 | 60.000 | 0 | 0 | 0 / 0 |
+| 1.000 | 600.000 | 0,45 | 25,00 | 0 / 0 |
+| 10.000 | 6.000.000 | 13,41 | 42,50 | 1,60 / 8,00 |
+
+- Firestore pro Tag 50.000 freie Reads und 20.000 freie Writes. Darüber je 100.000 Operationen 0,03 bzw. 0,09 USD. Bei 10.000 Konten fallen täglich 950.000 berechnete Reads und 180.000 berechnete Writes an.
+- Supabase Free umfasst 500.000 Funktionsaufrufe und zwei Millionen Realtime-Ereignisse. Im Modell ist bei 1.000 Konten die Zahl der Aufrufe ausschlaggebend. Pro ab 25 USD für ein Projekt umfasst fünf Millionen Ereignisse, darüber 2,50 USD je angefangener Million. Gezählt wird Postgres Changes, kein Broadcast.
+- Aufrufe über zwei Millionen pro Monat kosten bei Firebase 0,40 USD und bei Supabase Pro 2 USD je Million. Die Tabelle nimmt ungenutzte Freikontingente an.
+- Die Tabelle zeigt Teilkosten. Speicher, Medien, Netzwerk, zusätzliche Datenbankzugriffe für Berechtigungen und Push, Rechenzeit, Spitzenverbindungen, weitere Projekte und Steuern fehlen. Der aktuelle unbeschränkte Verlaufsabruf erfüllt die Modellannahme erst nach einer Änderung. Bei 1.000 Konten steigen die Firestore-Operationskosten mit 300 statt 30 Dokumenten je Abruf von 0,45 auf 5,31 USD im Monat.
+
+**Neu bewerten** · Vor Gruppen und öffentlicher Beta reale Reads, Ereignisse, Speicher, ausgehenden Traffic und gleichzeitige Verbindungen messen. Bei komplexen Mitgliedschaften, Rollen und Berichten einen Postgres-Prototyp mit Row Level Security gegen denselben Testplan prüfen. Vor einem Wechsel Offline-Synchronisation und Migration mit einrechnen.
+
+**Quellen** · [Firebase-Preise](https://firebase.google.com/pricing) · [Firestore-Regionen](https://cloud.google.com/firestore/pricing) · [Listener](https://firebase.google.com/docs/firestore/pricing) · [Offline](https://firebase.google.com/docs/firestore/manage-data/enable-offline) · [Cloud Functions](https://firebase.google.com/docs/functions/get-started) · [Supabase-Preise](https://supabase.com/pricing) · [Realtime](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages) · [Push](https://supabase.com/docs/guides/functions/examples/push-notifications) · [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)
